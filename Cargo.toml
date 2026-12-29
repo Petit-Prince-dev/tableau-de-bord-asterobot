@@ -1,0 +1,45 @@
+[package]
+name = "tableau-de-bord"
+version = "0.2.3"
+publish = false
+edition = "2021"
+description = "Tableau de bord natif pour suivre un bot Asterobot"
+
+# Le tableau de bord est une bibliothèque : l'exe Windows (src/main.rs) la lance dans une fenêtre,
+# l'appli Android (android/construire.ps1) la charge comme bibliothèque native.
+[lib]
+name = "tableau_de_bord"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "tableau-de-bord"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", features = ["persistence"] }
+ureq = { version = "2.12", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2.5"
+chrono = "0.4"
+png = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_Registry", "Win32_Security"] }
+# Les notifications Windows des MP.
+tauri-winrt-notification = "0.7"
+
+[target.'cfg(target_os = "android")'.dependencies]
+# Sur Android, le rendu passe par Vulkan (wgpu) : le moteur OpenGL ES d'eframe calcule en précision réduite
+# (mediump) et attrape des bouts des lettres voisines dans leur image.
+eframe = { version = "0.31", features = ["persistence", "android-native-activity", "wgpu"] }
+winit = { version = "0.30", features = ["android-native-activity"] }
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+strip = true
+
+[build-dependencies]
+winresource = "0.1"

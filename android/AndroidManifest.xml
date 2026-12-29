@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="fr.tableaudebord.publicapp"
+    android:versionCode="16777476"
+    android:versionName="0.2.3">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <application
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Plein"
+        android:hasCode="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Tableau de bord Asterobot">
+        <activity
+            android:name="fr.tableaudebord.publicapp.Principale"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|locale|layoutDirection|navigation|mcc|mnc|touchscreen|colorMode|fontWeightAdjustment|grammaticalGender"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <meta-data android:name="android.app.lib_name" android:value="tableau_de_bord" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name="fr.tableaudebord.publicapp.Veille"
+            android:process=":veille"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Surveille les messages privés d'un bot Asterobot pour les notifier." />
+        </service>
+    </application>
+</manifest>

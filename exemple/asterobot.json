@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "tableau-de-bord": { "version": "1.0.0" }
+  },
+  "permissions": ["gamedata"]
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "script": "Exemple de lecture",
+  "debut": 1704110400000,
+  "kamasDebut": 100,
+  "compteurs": [
+    {
+      "nom": "Objets",
+      "valeur": 3
+    }
+  ],
+  "combats": {
+    "gagnes": 0,
+    "perdus": 0
+  },
+  "butin": {
+    "1": {
+      "n": 3,
+      "nom": "Objet fictif"
+    }
+  },
+  "ventes": {},
+  "tranches": [
+    {
+      "t": 1704110400000,
+      "c": {
+        "Objets": 3
+      },
+      "g": 0,
+      "p": 0
+    }
+  ],
+  "activite": {
+    "titre": "Essai local",
+    "detail": "",
+    "depuis": 1704110400000
+  },
+  "progression": {
+    "n": 2,
+    "total": 4,
+    "libelle": "Simulation"
+  },
+  "genre": "recolte",
+  "maj": 1704110400000,
+  "seuilBanque": null,
+  "perso": {
+    "classe": null,
+    "niveau": 1,
+    "kamas": 100,
+    "energie": null,
+    "vie": 15,
+    "vieMax": 20,
+    "pods": 5,
+    "podsMax": 10,
+    "x": null,
+    "y": null,
+    "zone": null,
+    "metiers": []
+  }
+}
